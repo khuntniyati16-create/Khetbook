@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>KhetBook — Farm Record Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <link rel="stylesheet" href="css/app.css"/>
+</head>
+<body>
+
+<div class="landing" id="landing-page" style="display:flex;flex-direction:column">
+
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <div class="navbar-logo">🌾</div>
+      <span class="navbar-name display">KhetBook</span>
+    </div>
+    <ul class="navbar-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#how">How It Works</a></li>
+      <li><a href="#testimonials">Testimonials</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="navbar-cta">
+      <button class="btn btn-gold" onclick="document.getElementById('login-email').scrollIntoView({behavior:'smooth'})">Log In / Register</button>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-eyebrow">🌱 Digital Farm Management</div>
+        <h1 class="hero-title display">
+          All your farm records,<br><span>harvested in one place</span>
+        </h1>
+        <p class="hero-desc">
+          Stop maintaining paper notebooks. Track crops, expenses, income and
+          profit per farm — built for farmers with simple smartphones.
+        </p>
+        <div class="hero-stats">
+          <div><div class="hero-stat-num display">₹0</div><div class="hero-stat-label">Cost to Start</div></div>
+          <div><div class="hero-stat-num display">5 min</div><div class="hero-stat-label">To Set Up</div></div>
+          <div><div class="hero-stat-num display">100%</div><div class="hero-stat-label">Your Data</div></div>
+        </div>
+      </div>
+
+      <!-- AUTH CARD -->
+      <div class="auth-card">
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="tab-login" onclick="showTab('login')" type="button">Log In</button>
+          <button class="auth-tab" id="tab-register" onclick="showTab('register')" type="button">Register</button>
+        </div>
+
+        <!-- LOGIN FORM — email + password only. -->
+        <form id="login-form" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input class="form-input" id="login-email" type="email" placeholder="Enter your email" required/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input class="form-input" id="login-password" type="password" placeholder="Enter your password" required minlength="6"/>
+          </div>
+          <button type="submit" class="btn btn-primary auth-submit" style="width:100%">🌾 Log In</button>
+          <p style="text-align:center;font-size:.82rem;color:var(--muted);margin-top:10px">
+            New here? <a href="#" onclick="showTab('register');return false;" style="color:var(--leaf);font-weight:600">Create an account</a>
+          </p>
+        </form>
+
+        <!-- REGISTER FORM — name + email + password. Farm details are added
+             afterwards from the app itself (Farm Details page). -->
+        <form id="register-form" onsubmit="handleRegister(event)" style="display:none">
+          <div class="form-group">
+            <label class="form-label">First Name</label>
+            <input class="form-input" id="register-first-name" type="text" placeholder="Your first name" required/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name</label>
+            <input class="form-input" id="register-last-name" type="text" placeholder="Your last name" required/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input class="form-input" id="register-email" type="email" placeholder="Enter your email" required/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input class="form-input" id="register-password" type="password" placeholder="Create a password (min 6 chars)" required minlength="6"/>
+          </div>
+          <button type="submit" class="btn btn-primary auth-submit" style="width:100%">🌱 Create Account</button>
+          <p style="text-align:center;font-size:.82rem;color:var(--muted);margin-top:10px">
+            Already have an account? <a href="#" onclick="showTab('login');return false;" style="color:var(--leaf);font-weight:600">Log in</a>
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="features-strip" id="features">
+    <div class="features-inner">
+      <div class="section-eyebrow">What KhetBook Offers</div>
+      <h2 class="section-title display">Everything you need to run a smarter farm</h2>
+      <div class="features-grid">
+        <div class="feature-card"><div class="feature-icon">🌾</div><div class="feature-title">Crop Management</div><div class="feature-desc">Record crops, planting & harvest dates, seed costs and expected yields.</div></div>
+        <div class="feature-card"><div class="feature-icon">💸</div><div class="feature-title">Expense Tracking</div><div class="feature-desc">Log fertilizer, pesticide, labor and irrigation costs by category.</div></div>
+        <div class="feature-card"><div class="feature-icon">📈</div><div class="feature-title">Income Records</div><div class="feature-desc">Track crop sales, quantity, price per unit and buyer.</div></div>
+        <div class="feature-card"><div class="feature-icon">📊</div><div class="feature-title">Per-Farm P&amp;L</div><div class="feature-desc">Each farm gets its own profit and loss calculation.</div></div>
+        <div class="feature-card"><div class="feature-icon">🗓</div><div class="feature-title">Yearly Income</div><div class="feature-desc">See income totals broken down by calendar year.</div></div>
+        <div class="feature-card"><div class="feature-icon">🏡</div><div class="feature-title">Multiple Farms</div><div class="feature-desc">Manage several farms under one account with clean separation.</div></div>
+        <div class="feature-card"><div class="feature-icon">📱</div><div class="feature-title">Mobile Friendly</div><div class="feature-desc">Works on any smartphone or computer — no technical skills needed.</div></div>
+        <div class="feature-card"><div class="feature-icon">🔒</div><div class="feature-title">Secure &amp; Private</div><div class="feature-desc">Your data is protected and accessible only to you.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats-strip">
+    <div class="stats-inner">
+      <div><div class="stats-num display" data-count="12,000+">0</div><div class="stats-label">Farmers Onboard</div></div>
+      <div><div class="stats-num display" data-count="38,000+">0</div><div class="stats-label">Records Tracked</div></div>
+      <div><div class="stats-num display" data-count="₹4.2Cr+">0</div><div class="stats-label">Income Logged</div></div>
+      <div><div class="stats-num display" data-count="21">0</div><div class="stats-label">States Covered</div></div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="features-inner">
+      <div class="section-eyebrow">Simple By Design</div>
+      <h2 class="section-title display">Get started in four easy steps</h2>
+      <div class="steps-grid">
+        <div class="step-card"><div class="step-num">1</div><div class="step-title">Create your account</div><div class="step-desc">Register free with just your name and email — no paperwork.</div></div>
+        <div class="step-card"><div class="step-num">2</div><div class="step-title">Add your farm</div><div class="step-desc">Enter farm details like location, size and soil type.</div></div>
+        <div class="step-card"><div class="step-num">3</div><div class="step-title">Log activity</div><div class="step-desc">Track crops, expenses and income as they happen.</div></div>
+        <div class="step-card"><div class="step-num">4</div><div class="step-title">See your profit</div><div class="step-desc">Instant per-farm profit &amp; loss reports, anytime.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="services">
+    <div class="features-inner">
+      <div class="benefits-wrap">
+        <div class="benefits-img">
+          <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=900&q=70" alt="Farmer checking crops in field"/>
+        </div>
+        <div>
+          <div class="section-eyebrow">Why Farmers Choose Us</div>
+          <h2 class="section-title display" style="margin-bottom:22px">Built for the way real farms work</h2>
+          <div class="benefit-item"><div class="benefit-icon"><i class="fa-solid fa-leaf"></i></div>
+            <div><div class="benefit-title">No technical skill needed</div><div class="benefit-desc">Designed for farmers with a basic smartphone — big buttons, simple language.</div></div></div>
+          <div class="benefit-item"><div class="benefit-icon"><i class="fa-solid fa-chart-line"></i></div>
+            <div><div class="benefit-title">Clear profit visibility</div><div class="benefit-desc">Know exactly which farm and crop is making money, and which isn't.</div></div></div>
+          <div class="benefit-item"><div class="benefit-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <div><div class="benefit-title">Your data stays yours</div><div class="benefit-desc">Private, secure records accessible only from your own login.</div></div></div>
+          <div class="benefit-item"><div class="benefit-icon"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+            <div><div class="benefit-title">Always free to start</div><div class="benefit-desc">No hidden costs — track unlimited farms, crops and records.</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="testimonials">
+    <div class="features-inner">
+      <div class="section-eyebrow">Trusted By Farmers</div>
+      <h2 class="section-title display">What our farmers are saying</h2>
+      <div class="testimonial-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <div class="testimonial-text">"I finally know how much profit each of my two farms actually makes. No more guessing with paper notebooks."</div>
+          <div class="testimonial-person"><div class="testimonial-avatar">RP</div><div><div class="testimonial-name">Ramesh Patel</div><div class="testimonial-role">Cotton &amp; Groundnut Farmer, Gujarat</div></div></div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <div class="testimonial-text">"Very easy to use on my phone. I add expenses right in the field after buying fertilizer."</div>
+          <div class="testimonial-person"><div class="testimonial-avatar">SK</div><div><div class="testimonial-name">Suresh Kumar</div><div class="testimonial-role">Wheat Farmer, Punjab</div></div></div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <div class="testimonial-text">"KhetBook helped me decide which crop to grow next season based on last year's real numbers."</div>
+          <div class="testimonial-person"><div class="testimonial-avatar">AJ</div><div><div class="testimonial-name">Anita Jadhav</div><div class="testimonial-role">Sugarcane Farmer, Maharashtra</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <h2 class="display">Ready to grow smarter?</h2>
+    <p>Join thousands of farmers already tracking their farm records digitally.</p>
+    <button class="btn btn-gold" onclick="document.getElementById('login-email').scrollIntoView({behavior:'smooth'})">🌱 Register Free Today</button>
+  </section>
+
+  <footer class="site-footer-rich">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><div class="navbar-logo">🌾</div><span class="navbar-name display" style="color:#fff">KhetBook</span></div>
+        <p style="font-size:.85rem;line-height:1.7;color:rgba(255,255,255,.6);max-width:320px">Digital farm record management built for Indian farmers — track crops, expenses, income and profit, all in one place.</p>
+        <div class="footer-social" style="margin-top:16px">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Product</div>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#how">How It Works</a>
+        <a href="index.html#testimonials">Testimonials</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Company</div>
+        <a href="contact.html">Contact Us</a>
+        <a href="index.html">About</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Get Started</div>
+        <a href="#" onclick="document.getElementById('login-email').scrollIntoView({behavior:'smooth'});return false">Log In / Register</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 <strong style="color:var(--gold)">KhetBook</strong> — Built for Indian farmers.</span>
+      <span>Made with 🌱 across India</span>
+    </div>
+  </footer>
+
+</div>
+
+<script src="js/app.js?v=9"></script>
+<script>
+  // Auto-redirect removed on request — index.html always shows the
+  // login/register form, even if a valid session cookie exists.
+  // (Visiting dashboard.html directly still works fine if you're logged in.)
+</script>
+<script src="js/i18n-dict.js?v=1"></script>
+<script src="js/i18n.js?v=1"></script>
+</body>
+</html>

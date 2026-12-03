@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>Dashboard | KhetBook Admin</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="vendor/adminlte/adminlte.min.css">
+<link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700" rel="stylesheet">
+</head>
+<body class="hold-transition sidebar-mini layout-fixed">
+<div class="wrapper">
+
+  <!-- Navbar -->
+  <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+    <ul class="navbar-nav">
+      <li class="nav-item">
+        <a class="nav-link" data-widget="pushmenu" href="#"><i class="fas fa-bars"></i></a>
+      </li>
+    </ul>
+    <ul class="navbar-nav ml-auto">
+      <li class="nav-item">
+        <a class="nav-link" href="#" onclick="adminLogout();return false">
+          <i class="fas fa-sign-out-alt mr-1"></i> Log Out
+        </a>
+      </li>
+    </ul>
+  </nav>
+  <!-- /.navbar -->
+
+  <!-- Main Sidebar Container -->
+  <aside class="main-sidebar sidebar-dark-success elevation-4">
+    <a href="index.html" class="brand-link">
+      <span class="brand-text font-weight-light" id="admin-brand">🌾 KhetBook Admin</span>
+    </a>
+
+    <div class="sidebar">
+      <div class="user-panel mt-3 pb-3 mb-3 d-flex">
+        <div class="info">
+          <span class="d-block" id="admin-name">Admin Panel</span>
+        </div>
+      </div>
+
+      <nav class="mt-2">
+        <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+          <li class="nav-item">
+            <a href="index.html" class="nav-link active">
+              <i class="nav-icon fas fa-tachometer-alt"></i>
+              <p>Dashboard</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="users.html" class="nav-link">
+              <i class="nav-icon fas fa-users"></i>
+              <p>Users</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="farms.html" class="nav-link">
+              <i class="nav-icon fas fa-tractor"></i>
+              <p>Farms</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="crops.html" class="nav-link">
+              <i class="nav-icon fas fa-seedling"></i>
+              <p>Crops</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="harvest.html" class="nav-link">
+              <i class="nav-icon fas fa-wheat-awn"></i>
+              <p>Harvest</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="expenses.html" class="nav-link">
+              <i class="nav-icon fas fa-receipt"></i>
+              <p>Expenses</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="income.html" class="nav-link">
+              <i class="nav-icon fas fa-sack-dollar"></i>
+              <p>Income</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="inventory.html" class="nav-link">
+              <i class="nav-icon fas fa-boxes-stacked"></i>
+              <p>Inventory</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="labour.html" class="nav-link">
+              <i class="nav-icon fas fa-people-carry-box"></i>
+              <p>Labour</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="market.html" class="nav-link">
+              <i class="nav-icon fas fa-store"></i>
+              <p>Market Prices</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="messages.html" class="nav-link">
+              <i class="nav-icon fas fa-envelope"></i>
+              <p>Contact Messages</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="settings.html" class="nav-link">
+              <i class="nav-icon fas fa-cog"></i>
+              <p>Website Settings</p>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </aside>
+
+  <!-- Content Wrapper -->
+  <div class="content-wrapper">
+    <div class="content-header">
+      <div class="container-fluid">
+        <div class="row mb-2">
+          <div class="col-sm-6">
+            <h1 class="m-0">Dashboard</h1>
+          </div>
+          <div class="col-sm-6">
+            <ol class="breadcrumb float-sm-right">
+              <li class="breadcrumb-item active">Overview</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="container-fluid">
+
+        <!-- Stat boxes -->
+        <div class="row">
+          <div class="col-lg-3 col-6">
+            <div class="small-box bg-info">
+              <div class="inner">
+                <h3 id="stat-users">—</h3>
+                <p>Registered Farmers</p>
+              </div>
+              <div class="icon"><i class="fas fa-users"></i></div>
+              <a href="users.html" class="small-box-footer">View all <i class="fas fa-arrow-circle-right"></i></a>
+            </div>
+          </div>
+          <div class="col-lg-3 col-6">
+            <div class="small-box bg-success">
+              <div class="inner">
+                <h3 id="stat-farms">—</h3>
+                <p>Total Farms</p>
+              </div>
+              <div class="icon"><i class="fas fa-tractor"></i></div>
+              <a href="farms.html" class="small-box-footer">View all <i class="fas fa-arrow-circle-right"></i></a>
+            </div>
+          </div>
+          <div class="col-lg-3 col-6">
+            <div class="small-box bg-warning">
+              <div class="inner">
+                <h3 id="stat-crops">—</h3>
+                <p>Total Crops Logged</p>
+              </div>
+              <div class="icon"><i class="fas fa-seedling"></i></div>
+              <a href="farms.html" class="small-box-footer">View all <i class="fas fa-arrow-circle-right"></i></a>
+            </div>
+          </div>
+          <div class="col-lg-3 col-6">
+            <div class="small-box bg-danger">
+              <div class="inner">
+                <h3 id="stat-messages">—</h3>
+                <p>Unread Messages</p>
+              </div>
+              <div class="icon"><i class="fas fa-envelope"></i></div>
+              <a href="messages.html" class="small-box-footer">View all <i class="fas fa-arrow-circle-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Money stat boxes -->
+        <div class="row">
+          <div class="col-lg-4 col-6">
+            <div class="small-box bg-secondary">
+              <div class="inner">
+                <h3 id="stat-expenses">—</h3>
+                <p>Total Expenses Logged (₹)</p>
+              </div>
+              <div class="icon"><i class="fas fa-receipt"></i></div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-6">
+            <div class="small-box" style="background:#2d5a2d;color:#fff">
+              <div class="inner">
+                <h3 id="stat-income" style="color:#fff">—</h3>
+                <p>Total Income Logged (₹)</p>
+              </div>
+              <div class="icon"><i class="fas fa-sack-dollar"></i></div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-6">
+            <div class="small-box bg-info">
+              <div class="inner">
+                <h3 id="stat-market">—</h3>
+                <p>Market Price Entries</p>
+              </div>
+              <div class="icon"><i class="fas fa-store"></i></div>
+              <a href="market.html" class="small-box-footer">Manage <i class="fas fa-arrow-circle-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <!-- Recent registrations -->
+          <div class="col-md-7">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title"><i class="fas fa-user-plus mr-2"></i>Recent Registrations</h3>
+              </div>
+              <div class="card-body table-responsive p-0">
+                <table class="table table-hover text-nowrap">
+                  <thead><tr><th>Name</th><th>Email</th><th>State</th><th>Joined</th></tr></thead>
+                  <tbody id="recent-users-body">
+                    <tr><td colspan="4" class="text-muted">Loading…</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Crop status breakdown -->
+          <div class="col-md-5">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title"><i class="fas fa-chart-pie mr-2"></i>Crops by Status</h3>
+              </div>
+              <div class="card-body table-responsive p-0">
+                <table class="table table-hover text-nowrap">
+                  <thead><tr><th>Status</th><th>Count</th></tr></thead>
+                  <tbody id="crop-status-body">
+                    <tr><td colspan="2" class="text-muted">Loading…</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <!-- /.content-wrapper -->
+
+  <footer class="main-footer">
+    <strong>KhetBook Admin Panel</strong>
+  </footer>
+</div>
+<!-- ./wrapper -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.0/js/bootstrap.bundle.min.js"></script>
+<script src="vendor/adminlte/adminlte.min.js"></script>
+
+<script>
+const API_BASE = 'api/';
+
+async function apiCall(url, opts = {}) {
+  const res = await fetch(API_BASE + url, {
+    credentials: 'same-origin',
+    headers: { 'Content-Type': 'application/json' },
+    ...opts,
+  });
+  let data; try { data = await res.json(); } catch { data = {}; }
+  if (!res.ok) {
+    if (res.status === 401) { location.href = 'login.html'; }
+    throw new Error(data.error || `Request failed (${res.status})`);
+  }
+  return data;
+}
+function escapeHtml(s) { const d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+function currency(n) { return '₹' + (Number(n) || 0).toLocaleString('en-IN'); }
+async function adminLogout() {
+  try { await apiCall('logout.php', { method: 'POST', body: '{}' }); } catch {}
+  location.href = 'login.html';
+}
+
+async function loadDashboard() {
+  try {
+    const { stats, recent_users, crop_status } = await apiCall('dashboard.php');
+
+    document.getElementById('stat-users').textContent    = stats.total_users;
+    document.getElementById('stat-farms').textContent    = stats.total_farms;
+    document.getElementById('stat-crops').textContent    = stats.total_crops;
+    document.getElementById('stat-messages').textContent = stats.unread_messages;
+    document.getElementById('stat-expenses').textContent = currency(stats.total_expenses);
+    document.getElementById('stat-income').textContent   = currency(stats.total_income);
+    document.getElementById('stat-market').textContent   = stats.market_entries;
+
+    const ru = document.getElementById('recent-users-body');
+    ru.innerHTML = recent_users.length
+      ? recent_users.map(u => `
+        <tr>
+          <td>${escapeHtml(u.first_name)} ${escapeHtml(u.last_name)}</td>
+          <td>${escapeHtml(u.email)}</td>
+          <td>${escapeHtml(u.state || '—')}</td>
+          <td>${escapeHtml(u.created_at)}</td>
+        </tr>`).join('')
+      : `<tr><td colspan="4" class="text-muted">No registrations yet.</td></tr>`;
+
+    const cs = document.getElementById('crop-status-body');
+    cs.innerHTML = crop_status.length
+      ? crop_status.map(c => `<tr><td>${escapeHtml(c.status)}</td><td>${c.total}</td></tr>`).join('')
+      : `<tr><td colspan="2" class="text-muted">No crops logged yet.</td></tr>`;
+  } catch (e) {
+    console.error(e);
+  }
+}
+
+loadDashboard();
+</script>
+<script src="brand.js"></script>
+<script src="../js/i18n-dict.js?v=1"></script>
+<script src="../js/i18n.js?v=1"></script>
+</body>
+</html>

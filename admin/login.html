@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>KhetBook Admin | Log in</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="vendor/adminlte/adminlte.min.css">
+<link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700" rel="stylesheet">
+</head>
+<body class="hold-transition login-page">
+<div class="login-box">
+  <div class="login-logo">
+    <a href="index.html"><b>Khet</b>Book Admin</a>
+  </div>
+  <div class="card">
+    <div class="card-body login-card-body">
+      <p class="login-box-msg">Sign in to KhetBook Admin Panel</p>
+
+      <form id="admin-login-form">
+        <div class="input-group mb-3">
+          <input type="email" id="admin-email" class="form-control" placeholder="Admin Email" required>
+          <div class="input-group-append">
+            <div class="input-group-text"><span class="fas fa-envelope"></span></div>
+          </div>
+        </div>
+        <div class="input-group mb-3">
+          <input type="password" id="admin-password" class="form-control" placeholder="Password" required>
+          <div class="input-group-append">
+            <div class="input-group-text"><span class="fas fa-lock"></span></div>
+          </div>
+        </div>
+        <div class="alert alert-danger py-2" id="admin-err" style="display:none"></div>
+        <div class="row">
+          <div class="col-12">
+            <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+          </div>
+        </div>
+      </form>
+
+      <p class="mb-0 mt-3 text-center text-muted" style="font-size:.85rem">
+        First time? Run <code>admin/setup.php</code> once to create an admin account.
+      </p>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.0/js/bootstrap.bundle.min.js"></script>
+<script src="vendor/adminlte/adminlte.min.js"></script>
+<script>
+document.getElementById('admin-login-form').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const errEl = document.getElementById('admin-err');
+  errEl.style.display = 'none';
+  try {
+    const res = await fetch('api/login.php', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email: document.getElementById('admin-email').value.trim(),
+        password: document.getElementById('admin-password').value,
+      }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Login failed');
+    location.href = 'index.html';
+  } catch (e) {
+    errEl.textContent = e.message;
+    errEl.style.display = 'block';
+  }
+});
+</script>
+<script src="../js/i18n-dict.js?v=1"></script>
+<script src="../js/i18n.js?v=1"></script>
+</body>
+</html>

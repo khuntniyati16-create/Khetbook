@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard — KhetBook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <link rel="stylesheet" href="css/app.css?v=13"/>
+</head>
+<body>
+
+<div class="app active dashboard-v2" id="app">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="sidebar-logo">🌾</div>
+      <span class="sidebar-name display">KhetBook</span>
+    </div>
+    <div class="sidebar-user" data-open-profile title="Open profile">
+      <strong id="sb-user-name">Loading…</strong>
+      <span id="sb-user-state">—</span>
+    </div>
+        <nav class="sidebar-nav">
+      <div class="nav-section">Overview</div>
+      <a class="nav-item active" href="dashboard.html">
+        <span class="nav-item-icon"><i class="fa-solid fa-chart-simple"></i></span> Dashboard
+      </a>
+      <div class="nav-section">Farm</div>
+      <a class="nav-item" href="farm-details.html">
+        <span class="nav-item-icon"><i class="fa-solid fa-house-chimney"></i></span> Farm Details
+      </a>
+      <a class="nav-item" href="crops.html">
+        <span class="nav-item-icon"><i class="fa-solid fa-wheat-awn"></i></span> Crops
+      </a>
+      <a class="nav-item" href="harvest.html">
+        <span class="nav-item-icon"><i class="fa-solid fa-tractor"></i></span> Harvest
+      </a>
+      <a class="nav-item" href="inventory.html">
+        <span class="nav-item-icon"><i class="fa-solid fa-boxes-stacked"></i></span> Inventory
+      </a>
+      <a class="nav-item" href="labour.html">
+        <span class="nav-item-icon"><i class="fa-solid fa-people-group"></i></span> Labour
+      </a>
+      <div class="nav-section">Finance</div>
+      <a class="nav-item" href="expenses.html">
+        <span class="nav-item-icon"><i class="fa-solid fa-receipt"></i></span> Expenses
+      </a>
+      <a class="nav-item" href="income.html">
+        <span class="nav-item-icon"><i class="fa-solid fa-sack-dollar"></i></span> Income
+      </a>
+      <a class="nav-item" href="profit-loss.html">
+        <span class="nav-item-icon"><i class="fa-solid fa-scale-balanced"></i></span> Profit &amp; Loss
+      </a>
+      <div class="nav-section">Market</div>
+      <a class="nav-item" href="market.html">
+        <span class="nav-item-icon"><i class="fa-solid fa-basket-shopping"></i></span> Market Prices
+      </a>      <div class="nav-section">Reports</div>
+      <a class="nav-item" href="reports.html">
+        <span class="nav-item-icon"><i class="fa-solid fa-file-lines"></i></span> Reports
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="#" onclick="handleLogout(event)" class="btn btn-outline sidebar-footer-btn"
+         style="color:rgba(255,255,255,.7);border-color:rgba(255,255,255,.3);width:100%;justify-content:center;text-decoration:none">← Log Out</a>
+    </div>
+  </aside>
+
+  <main class="main-area">
+    <div class="topbar">
+      <div class="topbar-title display">Dashboard</div>
+      <div class="topbar-right">
+        <div class="farm-switcher">
+          <label for="active-farm">Farm</label>
+          <select id="active-farm"><option>Loading…</option></select>
+        </div>
+        <button class="btn btn-sm btn-outline" data-open-profile>My Profile</button>
+        <div class="topbar-avatar" id="topbar-avatar" title="Open profile">RP</div>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="stat-grid">
+        <div class="stat-card crops">
+          <div class="stat-icon"><i class="fa-solid fa-wheat-awn"></i></div><div class="stat-label">Active Crops</div>
+          <div class="stat-value display" id="stat-crops">—</div>
+          <div class="stat-sub" id="stat-crops-sub">Across all farms</div>
+        </div>
+        <div class="stat-card income">
+          <div class="stat-icon"><i class="fa-solid fa-arrow-trend-up"></i></div><div class="stat-label">Total Income</div>
+          <div class="stat-value display" id="stat-income">₹0</div>
+          <div class="stat-sub">All farms · lifetime</div>
+        </div>
+        <div class="stat-card expense">
+          <div class="stat-icon"><i class="fa-solid fa-arrow-trend-down"></i></div><div class="stat-label">Total Expenses</div>
+          <div class="stat-value display" id="stat-expense">₹0</div>
+          <div class="stat-sub">All farms · lifetime</div>
+        </div>
+        <div class="stat-card profit">
+          <div class="stat-icon"><i class="fa-solid fa-scale-balanced"></i></div><div class="stat-label">Net Profit</div>
+          <div class="stat-value display" id="stat-profit" style="color:var(--success)">₹0</div>
+          <div class="stat-sub" id="stat-margin">—</div>
+        </div>
+      </div>
+
+      <!-- QUICK ACTIONS -->
+      <div class="dbx-section-title"><i class="fa-solid fa-bolt"></i> Quick Actions</div>
+      <div class="dbx-quick-actions">
+        <a class="dbx-qa" href="crops.html"><div class="dbx-qa-icon"><i class="fa-solid fa-seedling"></i></div><div class="dbx-qa-label">Add Crop</div></a>
+        <a class="dbx-qa" href="inventory.html"><div class="dbx-qa-icon"><i class="fa-solid fa-boxes-stacked"></i></div><div class="dbx-qa-label">Add Stock Item</div></a>
+        <a class="dbx-qa" href="labour.html"><div class="dbx-qa-icon"><i class="fa-solid fa-people-group"></i></div><div class="dbx-qa-label">Log Labour</div></a>
+        <a class="dbx-qa" href="expenses.html"><div class="dbx-qa-icon"><i class="fa-solid fa-receipt"></i></div><div class="dbx-qa-label">Log Expense</div></a>
+        <a class="dbx-qa" href="income.html"><div class="dbx-qa-icon"><i class="fa-solid fa-sack-dollar"></i></div><div class="dbx-qa-label">Record Income</div></a>
+        <a class="dbx-qa" href="reports.html"><div class="dbx-qa-icon"><i class="fa-solid fa-file-lines"></i></div><div class="dbx-qa-label">View Reports</div></a>
+      </div>
+
+      <!-- CHARTS: Income vs Expense + Crop Distribution -->
+      <div class="dbx-row-head">
+        <div class="dbx-section-title" style="margin:0"><i class="fa-solid fa-chart-column"></i> Financial Overview</div>
+      </div>
+      <div class="dbx-charts-grid">
+        <div class="dbx-chart-card">
+          <div class="dbx-chart-head">
+            <span class="dbx-chart-title">Income vs Expense (Last 6 Months)</span>
+            <div class="dbx-legend">
+              <span><i class="dbx-dot" style="background:var(--leaf)"></i>Income</span>
+              <span><i class="dbx-dot" style="background:var(--danger)"></i>Expense</span>
+            </div>
+          </div>
+          <div class="dbx-bars" id="dbx-chart-ie"><div class="dbx-chart-empty">Loading…</div></div>
+        </div>
+        <div class="dbx-chart-card">
+          <div class="dbx-chart-head"><span class="dbx-chart-title">Crop Distribution</span></div>
+          <div class="dbx-donut-wrap" id="dbx-donut-wrap"><div class="dbx-chart-empty">Loading…</div></div>
+        </div>
+      </div>
+
+      <!-- CHARTS: Monthly Profit -->
+      <div class="dbx-chart-card" style="margin-top:20px">
+        <div class="dbx-chart-head">
+          <span class="dbx-chart-title">Monthly Profit Trend</span>
+          <div class="dbx-legend"><span><i class="dbx-dot" style="background:var(--gold-dk)"></i>Net Profit</span></div>
+        </div>
+        <div class="dbx-bars" id="dbx-chart-profit"><div class="dbx-chart-empty">Loading…</div></div>
+      </div>
+
+      <!-- CROP STATUS -->
+      <div class="dbx-section-title"><i class="fa-solid fa-seedling"></i> Crop Status</div>
+      <div class="dbx-crop-grid" id="dbx-crop-status"><div class="dbx-chart-empty">Loading…</div></div>
+
+      <!-- WEATHER + TASKS + ACTIVITY -->
+      <div class="dbx-charts-grid-3" style="margin-top:34px">
+        <div>
+          <div class="dbx-section-title" style="margin-top:0"><i class="fa-solid fa-cloud-sun"></i> Weather</div>
+          <div class="dbx-weather" id="dbx-weather"></div>
+
+          <div class="dbx-section-title"><i class="fa-solid fa-list-check"></i> Upcoming Farm Tasks</div>
+          <div class="dbx-task-list" id="dbx-tasks"><div class="dbx-chart-empty">Loading…</div></div>
+        </div>
+        <div>
+          <div class="dbx-section-title" style="margin-top:0"><i class="fa-solid fa-clock-rotate-left"></i> Recent Activity</div>
+          <div class="card">
+            <div class="card-body">
+              <div class="dbx-activity-list" id="dbx-activity"><div class="dbx-chart-empty">Loading…</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LOW STOCK WARNING (Inventory module) -->
+      <div class="card" style="margin-top:24px" id="dbx-lowstock-card">
+        <div class="card-header">
+          <span class="card-title"><i class="fa-solid fa-triangle-exclamation" style="color:var(--danger);margin-right:6px"></i>Low Stock Warnings</span>
+          <a class="btn btn-sm btn-outline" href="inventory.html" style="text-decoration:none">View Inventory →</a>
+        </div>
+        <div class="card-body">
+          <div id="dbx-lowstock-list"><div style="color:var(--muted)">Loading…</div></div>
+        </div>
+      </div>
+
+      <!-- READY TO HARVEST (Crop automation) -->
+      <div class="card" style="margin-top:24px" id="dbx-readyharvest-card">
+        <div class="card-header">
+          <span class="card-title"><i class="fa-solid fa-wheat-awn" style="color:var(--gold-dk);margin-right:6px"></i>Ready to Harvest</span>
+          <a class="btn btn-sm btn-outline" href="harvest.html" style="text-decoration:none">Go to Harvest →</a>
+        </div>
+        <div class="card-body">
+          <div id="dbx-readyharvest-list"><div style="color:var(--muted)">Loading…</div></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:24px">
+        <div class="card-header">
+          <span class="card-title">Profit &amp; Loss by Farm</span>
+          <a class="btn btn-sm btn-outline" href="profit-loss.html" style="text-decoration:none">Full Report →</a>
+        </div>
+        <div class="card-body">
+          <div id="dash-pl" class="pl-farm-grid">
+            <div style="color:var(--muted)">Loading…</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:24px">
+        <div class="card-header">
+          <span class="card-title">Income This Year</span>
+          <a class="btn btn-sm btn-outline" href="income.html" style="text-decoration:none">View Income →</a>
+        </div>
+        <div class="card-body">
+          <div id="dash-year" style="color:var(--muted)">Loading…</div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/app.js?v=23"></script>
+<script>
+(async function initDashboard(){
+  // Profile / sidebar
+  try {
+    const { user } = await API.me();
+    const initials = ((user.first_name?.[0]||'') + (user.last_name?.[0]||'')).toUpperCase() || '🌾';
+    document.getElementById('topbar-avatar').textContent = initials;
+    document.getElementById('sb-user-name').textContent  = `${user.first_name} ${user.last_name}`;
+    document.getElementById('sb-user-state').textContent = user.state || '—';
+    // Registration always collects name, but keep this safety-net check
+    // in case an older/partial account still has it empty — nudge them
+    // to fill it in via the existing profile modal.
+    if (!user.first_name) {
+      setTimeout(() => { toast('Please complete your profile'); openProfileModal(); }, 500);
+    }
+  } catch { location.href = 'index.html'; return; }
+
+  mountFarmSwitcher();
+
+  // Stats + per-farm P&L
+  try {
+    const [pl, year] = await Promise.all([API.profitLoss(), API.yearlyStats()]);
+    document.getElementById('stat-income').textContent  = '₹' + pl.totals.income.toLocaleString('en-IN');
+    document.getElementById('stat-expense').textContent = '₹' + pl.totals.expenses.toLocaleString('en-IN');
+    const profit = pl.totals.profit;
+    const p = document.getElementById('stat-profit');
+    p.textContent = (profit < 0 ? '−₹' : '₹') + Math.abs(profit).toLocaleString('en-IN');
+    p.style.color = profit >= 0 ? 'var(--success)' : 'var(--danger)';
+    document.getElementById('stat-margin').textContent = pl.totals.margin + '% margin';
+
+    const { crops } = await API.crops();
+    document.getElementById('stat-crops').textContent = crops.length;
+
+    const host = document.getElementById('dash-pl');
+    host.innerHTML = pl.farms.length ? pl.farms.map(f => `
+      <div class="pl-farm">
+        <div class="pl-farm-name">🏡 ${f.farm_name}
+          <span class="pl-badge ${f.profit>=0?'profit':'loss'}" style="float:right">
+            ${f.profit>=0?'PROFIT':'LOSS'}
+          </span>
+        </div>
+        <div class="pl-line"><span>Income</span><strong style="color:var(--success)">₹${(+f.income).toLocaleString('en-IN')}</strong></div>
+        <div class="pl-line"><span>Expenses</span><strong style="color:var(--danger)">₹${(+f.expenses).toLocaleString('en-IN')}</strong></div>
+        <div class="pl-line total"><span>Net</span>
+          <strong style="color:${f.profit>=0?'var(--success)':'var(--danger)'}">
+            ${f.profit<0?'−':''}₹${Math.abs(+f.profit).toLocaleString('en-IN')} · ${f.margin}%
+          </strong>
+        </div>
+      </div>`).join('')
+      : '<div style="color:var(--muted)">Add a farm on the <a href="farm-details.html">Farm Details</a> page to see P&amp;L.</div>';
+
+    const y = document.getElementById('dash-year');
+    if (!year.totals.length) {
+      y.innerHTML = '<div style="color:var(--muted)">No income recorded yet.</div>';
+    } else {
+      y.innerHTML = '<div class="table-responsive"><table class="data-table"><thead><tr><th>Year</th><th>Total Income</th></tr></thead><tbody>' +
+        year.totals.map(t => `<tr><td><strong>${t.year}</strong></td>
+          <td style="color:var(--success)">₹${(+t.income).toLocaleString('en-IN')}</td></tr>`).join('') +
+        '</tbody></table></div>';
+    }
+  } catch (e) { toast(e.message, 'err'); }
+})();
+</script>
+<!-- Profile modal — fully self-contained with inline styles, no dependency
+     on any other CSS in the app, so it can never be hidden/broken by a
+     class-name clash. Just toggled via JS (openProfileModal/closeProfileModal). -->
+<div id="profile-modal" style="display:none;position:fixed !important;top:0 !important;left:0 !important;right:0 !important;bottom:0 !important;width:100vw;height:100vh;background:rgba(20,30,20,.55);z-index:2147483647;align-items:center;justify-content:center;padding:20px;overflow-y:auto;">
+  <div style="background:#fff;border-radius:16px;width:100%;max-width:440px;box-shadow:0 30px 80px -20px rgba(0,0,0,.4);overflow:hidden;font-family:inherit;">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 22px;background:linear-gradient(135deg,#2d5a2d,#5A8A3C);color:#fff;">
+      <div style="font-size:1.15rem;font-weight:700;">Your Profile</div>
+      <button onclick="closeProfileModal()" style="background:transparent;border:0;color:#fff;font-size:1.7rem;line-height:1;cursor:pointer;padding:0 4px;">&times;</button>
+    </div>
+    <div style="padding:24px;">
+      <div style="display:flex;gap:14px;align-items:center;margin-bottom:20px;padding:14px;background:#f6f2e6;border-radius:12px;">
+        <div id="pm-avatar" style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#5A8A3C,#2d5a2d);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.3rem;flex-shrink:0;">—</div>
+        <div>
+          <div id="pm-name" style="font-size:1.05rem;font-weight:700;color:#222;">Loading…</div>
+          <div id="pm-sub" style="color:#7a7565;font-size:.85rem;">—</div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;">
+        <div>
+          <label style="display:block;font-size:.78rem;font-weight:600;color:#2D5016;margin-bottom:5px;">First Name</label>
+          <input id="pm-first" style="width:100%;box-sizing:border-box;border-radius:10px;border:1.5px solid #e2ddc9;background:#f6f1e4;padding:10px 12px;font-family:inherit;font-size:.9rem;"/>
+        </div>
+        <div>
+          <label style="display:block;font-size:.78rem;font-weight:600;color:#2D5016;margin-bottom:5px;">Last Name</label>
+          <input id="pm-last" style="width:100%;box-sizing:border-box;border-radius:10px;border:1.5px solid #e2ddc9;background:#f6f1e4;padding:10px 12px;font-family:inherit;font-size:.9rem;"/>
+        </div>
+      </div>
+      <div style="margin-bottom:14px;">
+        <label style="display:block;font-size:.78rem;font-weight:600;color:#2D5016;margin-bottom:5px;">Email</label>
+        <input id="pm-email" type="email" disabled style="width:100%;box-sizing:border-box;border-radius:10px;border:1.5px solid #e2ddc9;background:#eee;color:#888;padding:10px 12px;font-family:inherit;font-size:.9rem;"/>
+      </div>
+      <div style="margin-bottom:18px;">
+        <label style="display:block;font-size:.78rem;font-weight:600;color:#2D5016;margin-bottom:5px;">State / District</label>
+        <input id="pm-state" style="width:100%;box-sizing:border-box;border-radius:10px;border:1.5px solid #e2ddc9;background:#f6f1e4;padding:10px 12px;font-family:inherit;font-size:.9rem;"/>
+      </div>
+      <div style="display:flex;gap:10px;">
+        <button onclick="saveProfile()" style="flex:1;background:#2D5016;color:#fff;border:0;border-radius:10px;padding:12px;font-weight:600;cursor:pointer;font-size:.9rem;">Save Changes</button>
+        <button onclick="closeProfileModal()" style="flex:1;background:#fff;color:#2D5016;border:1.5px solid #2D5016;border-radius:10px;padding:12px;font-weight:600;cursor:pointer;font-size:.9rem;">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/brand.js"></script>
+<script src="js/i18n-dict.js?v=1"></script>
+<script src="js/i18n.js?v=1"></script>
+</body>
+</html>

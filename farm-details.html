@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Farm Details — KhetBook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <link rel="stylesheet" href="css/app.css?v=13"/>
+</head>
+<body>
+
+<div class="app active" id="app">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="sidebar-logo">🌾</div>
+      <span class="sidebar-name display">KhetBook</span>
+    </div>
+    <div class="sidebar-user" data-open-profile>
+      <strong id="sb-user-name">—</strong>
+      <span id="sb-user-state">Loading…</span>
+    </div>
+        <nav class="sidebar-nav">
+      <div class="nav-section">Overview</div>
+      <a class="nav-item" href="dashboard.html">
+        <span class="nav-item-icon"><i class="fa-solid fa-chart-simple"></i></span> Dashboard
+      </a>
+      <div class="nav-section">Farm</div>
+      <a class="nav-item active" href="farm-details.html">
+        <span class="nav-item-icon"><i class="fa-solid fa-house-chimney"></i></span> Farm Details
+      </a>
+      <a class="nav-item" href="crops.html">
+        <span class="nav-item-icon"><i class="fa-solid fa-wheat-awn"></i></span> Crops
+      </a>
+      <a class="nav-item" href="harvest.html">
+        <span class="nav-item-icon"><i class="fa-solid fa-tractor"></i></span> Harvest
+      </a>
+      <a class="nav-item" href="inventory.html">
+        <span class="nav-item-icon"><i class="fa-solid fa-boxes-stacked"></i></span> Inventory
+      </a>
+      <a class="nav-item" href="labour.html">
+        <span class="nav-item-icon"><i class="fa-solid fa-people-group"></i></span> Labour
+      </a>
+      <div class="nav-section">Finance</div>
+      <a class="nav-item" href="expenses.html">
+        <span class="nav-item-icon"><i class="fa-solid fa-receipt"></i></span> Expenses
+      </a>
+      <a class="nav-item" href="income.html">
+        <span class="nav-item-icon"><i class="fa-solid fa-sack-dollar"></i></span> Income
+      </a>
+      <a class="nav-item" href="profit-loss.html">
+        <span class="nav-item-icon"><i class="fa-solid fa-scale-balanced"></i></span> Profit &amp; Loss
+      </a>
+      <div class="nav-section">Market</div>
+      <a class="nav-item" href="market.html">
+        <span class="nav-item-icon"><i class="fa-solid fa-basket-shopping"></i></span> Market Prices
+      </a>      <div class="nav-section">Reports</div>
+      <a class="nav-item" href="reports.html">
+        <span class="nav-item-icon"><i class="fa-solid fa-file-lines"></i></span> Reports
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="#" onclick="handleLogout(event)" class="btn btn-outline sidebar-footer-btn" style="color:rgba(255,255,255,.7);border-color:rgba(255,255,255,.3);width:100%;justify-content:center;text-decoration:none">
+        ← Log Out
+      </a>
+    </div>
+  </aside>
+
+  <!-- MAIN AREA -->
+  <main class="main-area">
+    <div class="topbar">
+      <div class="topbar-title display" id="topbar-title">Farm Details</div>
+      <div class="topbar-right">
+        <span class="topbar-season">🌤 Kharif Season 2025</span>
+        <div class="topbar-avatar" data-open-profile>👤</div>
+      </div>
+    </div>
+    <div class="content">
+      <!-- ── FARM DETAILS SECTION ── -->
+      <div class="page-section active" id="section-farm-details">
+        <div id="farms-list">
+          <div class="card" style="margin-bottom:24px">
+            <div class="card-header">
+              <span class="card-title">My Farm Profile</span>
+            </div>
+            <div class="card-body">
+              <div class="info-grid" style="color:var(--muted)">Loading…</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <div class="card-header">
+            <span class="card-title" id="farm-form-title">Add New Farm</span>
+          </div>
+          <div class="card-body">
+            <input type="hidden" id="farm-id" value=""/>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label">Farm Name</label>
+                <input class="form-input" type="text" id="farm-name" placeholder="Patel Agro Farm"/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Location (Village, District)</label>
+                <input class="form-input" type="text" id="farm-location" placeholder="Gondal, Rajkot"/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">State</label>
+                <select class="form-input" id="farm-state">
+                  <option value="Gujarat" selected>Gujarat</option>
+                  <option value="Maharashtra">Maharashtra</option>
+                  <option value="Rajasthan">Rajasthan</option>
+                  <option value="Punjab">Punjab</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Total Land Area (Acres)</label>
+                <input class="form-input" type="number" id="farm-area" placeholder="8.5"/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Soil Type</label>
+                <select class="form-input" id="farm-soil">
+                  <option>Black Cotton Soil (Regur)</option>
+                  <option>Red Soil</option>
+                  <option>Sandy Loam</option>
+                  <option>Alluvial Soil</option>
+                  <option>Clay Soil</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Irrigation Source</label>
+                <select class="form-input" id="farm-irrigation">
+                  <option>Drip + Borewell</option>
+                  <option>Canal</option>
+                  <option>Rainwater Only</option>
+                  <option>Borewell</option>
+                </select>
+              </div>
+              <div class="form-group" style="grid-column:1/-1">
+                <label class="form-label">Notes</label>
+                <textarea class="form-input" id="farm-notes" placeholder="Optional notes about this farm..."></textarea>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" id="farm-save-btn" onclick="saveFarm()">💾 Save Farm Details</button>
+              <button class="btn btn-outline" onclick="resetFarmForm()">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div><!-- /farm-details -->
+
+    </div>
+  </main>
+</div><!-- /app -->
+
+<script src="js/app.js?v=23"></script>
+<script>
+let allFarms = [];
+
+function farmCard(f) {
+  return `
+    <div class="card" style="margin-bottom:24px" data-farm-card="${f.id}">
+      <div class="card-header">
+        <span class="card-title">${escapeHtml(f.farm_name)}</span>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-sm btn-outline" onclick="editFarm(${f.id})">✏️ Edit</button>
+          <button class="btn btn-sm btn-danger" onclick="deleteFarmRow(${f.id})">Del</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="info-grid">
+          <div class="info-field">
+            <div class="info-field-label">Location</div>
+            <div class="info-field-value">${escapeHtml(f.location || '—')}</div>
+          </div>
+          <div class="info-field">
+            <div class="info-field-label">Total Land Area</div>
+            <div class="info-field-value">${(+f.area_acres || 0)} Acres</div>
+          </div>
+          <div class="info-field">
+            <div class="info-field-label">Soil Type</div>
+            <div class="info-field-value">${escapeHtml(f.soil_type || '—')}</div>
+          </div>
+          <div class="info-field">
+            <div class="info-field-label">Irrigation Source</div>
+            <div class="info-field-value">${escapeHtml(f.irrigation || '—')}</div>
+          </div>
+          <div class="info-field" style="grid-column:1/-1">
+            <div class="info-field-label">Notes</div>
+            <div class="info-field-value">${escapeHtml(f.notes || '—')}</div>
+          </div>
+        </div>
+        <div class="suggested-crops-box" id="suggest-box-${f.id}" style="margin-top:18px;padding-top:16px;border-top:1px solid var(--border)">
+          <div style="font-weight:700;font-size:.82rem;color:var(--forest);margin-bottom:8px">
+            <i class="fa-solid fa-lightbulb" style="color:var(--gold-dk);margin-right:6px"></i>Suggested Crops for This Season
+          </div>
+          <div style="color:var(--muted);font-size:.82rem">Loading suggestions…</div>
+        </div>
+      </div>
+    </div>`;
+}
+
+async function loadFarms() {
+  const host = document.getElementById('farms-list');
+  try {
+    const { farms } = await API.farms();
+    allFarms = farms;
+    host.innerHTML = farms.length
+      ? farms.map(farmCard).join('')
+      : `<div class="card" style="margin-bottom:24px"><div class="card-body" style="color:var(--muted)">
+           No farms yet. Add your first farm below to start tracking crops, expenses and income.
+         </div></div>`;
+    if (typeof mountFarmSwitcher === 'function') mountFarmSwitcher();
+    loadCropSuggestions(farms);
+  } catch (e) {
+    toast(e.message, 'err');
+  }
+}
+window.loadFarms = loadFarms;
+
+/* ── Soil-type based Crop Suggestion — populates each farm card's
+     "Suggested Crops for This Season" box using api/crop_suggestions.php
+     (rule-based: farm's soil_type + current month's season). ── */
+async function loadCropSuggestions(farms) {
+  for (const f of farms) {
+    const box = document.getElementById(`suggest-box-${f.id}`);
+    if (!box) continue;
+    if (!f.soil_type) {
+      box.querySelector('div:last-child').textContent = 'Set a soil type above to get crop suggestions.';
+      continue;
+    }
+    try {
+      const { season, suggestions } = await API.cropSuggestions(f.id);
+      if (!suggestions.length) {
+        box.querySelector('div:last-child').innerHTML =
+          `<span style="color:var(--muted);font-size:.82rem">No matching crops found for ${escapeHtml(f.soil_type)} in ${season} season.</span>`;
+        continue;
+      }
+      box.querySelector('div:last-child').outerHTML = `
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          ${suggestions.map(c => `
+            <div style="display:flex;align-items:center;gap:8px;background:var(--parchment);border:1px solid var(--border);border-radius:10px;padding:8px 14px">
+              <i class="fa-solid fa-seedling" style="color:var(--leaf)"></i>
+              <div>
+                <div style="font-weight:600;font-size:.85rem;color:var(--ink)">${escapeHtml(c.crop_name)}</div>
+                <div style="font-size:.72rem;color:var(--muted)">${season} · ~${c.avg_duration_days} days</div>
+              </div>
+            </div>`).join('')}
+        </div>`;
+    } catch (e) {
+      box.querySelector('div:last-child').textContent = 'Could not load suggestions.';
+    }
+  }
+}
+
+function resetFarmForm() {
+  document.getElementById('farm-id').value = '';
+  document.getElementById('farm-name').value = '';
+  document.getElementById('farm-location').value = '';
+  document.getElementById('farm-area').value = '';
+  document.getElementById('farm-soil').selectedIndex = 0;
+  document.getElementById('farm-irrigation').selectedIndex = 0;
+  document.getElementById('farm-notes').value = '';
+  document.getElementById('farm-form-title').textContent = 'Add New Farm';
+  document.getElementById('farm-save-btn').textContent = '💾 Save Farm Details';
+}
+window.resetFarmForm = resetFarmForm;
+
+function editFarm(id) {
+  const f = allFarms.find(x => +x.id === +id);
+  if (!f) return;
+  document.getElementById('farm-id').value = f.id;
+  document.getElementById('farm-name').value = f.farm_name || '';
+  document.getElementById('farm-location').value = f.location || '';
+  document.getElementById('farm-area').value = f.area_acres || '';
+  if (f.soil_type) document.getElementById('farm-soil').value = f.soil_type;
+  if (f.irrigation) document.getElementById('farm-irrigation').value = f.irrigation;
+  document.getElementById('farm-notes').value = f.notes || '';
+  document.getElementById('farm-form-title').textContent = 'Edit Farm — ' + f.farm_name;
+  document.getElementById('farm-save-btn').textContent = '💾 Update Farm';
+  document.querySelector('.form-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+window.editFarm = editFarm;
+
+async function saveFarm() {
+  const id = document.getElementById('farm-id').value;
+  const body = {
+    farm_name:  document.getElementById('farm-name').value.trim(),
+    location:   document.getElementById('farm-location').value.trim(),
+    area_acres: document.getElementById('farm-area').value,
+    soil_type:  document.getElementById('farm-soil').value,
+    irrigation: document.getElementById('farm-irrigation').value,
+    notes:      document.getElementById('farm-notes').value.trim(),
+  };
+  if (!requireFields([['farm-name','Farm Name'],['farm-location','Location'],['farm-area','Area']])) return;
+  try {
+    if (id) {
+      body.id = Number(id);
+      await API.updateFarm(body);
+      toast('Farm updated');
+    } else {
+      await API.addFarm(body);
+      toast('Farm added');
+    }
+    resetFarmForm();
+    loadFarms();
+    scrollToTop();
+  } catch (e) { toast(e.message, 'err'); }
+}
+window.saveFarm = saveFarm;
+
+async function deleteFarmRow(id) {
+  if (!confirm('Delete this farm? All its crops, expenses and income will be removed too.')) return;
+  try {
+    await API.deleteFarm(id);
+    toast('Farm deleted');
+    loadFarms();
+  } catch (e) { toast(e.message, 'err'); }
+}
+window.deleteFarmRow = deleteFarmRow;
+
+(async function () {
+  try {
+    const { user } = await API.me();
+    document.getElementById('sb-user-name').textContent = `${user.first_name} ${user.last_name}`;
+    document.getElementById('sb-user-state').textContent = user.state || 'Farmer';
+  } catch { location.href = 'index.html'; return; }
+  loadFarms();
+})();
+</script>
+<!-- Profile modal — fully self-contained with inline styles, no dependency
+     on any other CSS in the app, so it can never be hidden/broken by a
+     class-name clash. Just toggled via JS (openProfileModal/closeProfileModal). -->
+<div id="profile-modal" style="display:none;position:fixed !important;top:0 !important;left:0 !important;right:0 !important;bottom:0 !important;width:100vw;height:100vh;background:rgba(20,30,20,.55);z-index:2147483647;align-items:center;justify-content:center;padding:20px;overflow-y:auto;">
+  <div style="background:#fff;border-radius:16px;width:100%;max-width:440px;box-shadow:0 30px 80px -20px rgba(0,0,0,.4);overflow:hidden;font-family:inherit;">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 22px;background:linear-gradient(135deg,#2d5a2d,#5A8A3C);color:#fff;">
+      <div style="font-size:1.15rem;font-weight:700;">Your Profile</div>
+      <button onclick="closeProfileModal()" style="background:transparent;border:0;color:#fff;font-size:1.7rem;line-height:1;cursor:pointer;padding:0 4px;">&times;</button>
+    </div>
+    <div style="padding:24px;">
+      <div style="display:flex;gap:14px;align-items:center;margin-bottom:20px;padding:14px;background:#f6f2e6;border-radius:12px;">
+        <div id="pm-avatar" style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#5A8A3C,#2d5a2d);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.3rem;flex-shrink:0;">—</div>
+        <div>
+          <div id="pm-name" style="font-size:1.05rem;font-weight:700;color:#222;">Loading…</div>
+          <div id="pm-sub" style="color:#7a7565;font-size:.85rem;">—</div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;">
+        <div>
+          <label style="display:block;font-size:.78rem;font-weight:600;color:#2D5016;margin-bottom:5px;">First Name</label>
+          <input id="pm-first" style="width:100%;box-sizing:border-box;border-radius:10px;border:1.5px solid #e2ddc9;background:#f6f1e4;padding:10px 12px;font-family:inherit;font-size:.9rem;"/>
+        </div>
+        <div>
+          <label style="display:block;font-size:.78rem;font-weight:600;color:#2D5016;margin-bottom:5px;">Last Name</label>
+          <input id="pm-last" style="width:100%;box-sizing:border-box;border-radius:10px;border:1.5px solid #e2ddc9;background:#f6f1e4;padding:10px 12px;font-family:inherit;font-size:.9rem;"/>
+        </div>
+      </div>
+      <div style="margin-bottom:14px;">
+        <label style="display:block;font-size:.78rem;font-weight:600;color:#2D5016;margin-bottom:5px;">Email</label>
+        <input id="pm-email" type="email" disabled style="width:100%;box-sizing:border-box;border-radius:10px;border:1.5px solid #e2ddc9;background:#eee;color:#888;padding:10px 12px;font-family:inherit;font-size:.9rem;"/>
+      </div>
+      <div style="margin-bottom:18px;">
+        <label style="display:block;font-size:.78rem;font-weight:600;color:#2D5016;margin-bottom:5px;">State / District</label>
+        <input id="pm-state" style="width:100%;box-sizing:border-box;border-radius:10px;border:1.5px solid #e2ddc9;background:#f6f1e4;padding:10px 12px;font-family:inherit;font-size:.9rem;"/>
+      </div>
+      <div style="display:flex;gap:10px;">
+        <button onclick="saveProfile()" style="flex:1;background:#2D5016;color:#fff;border:0;border-radius:10px;padding:12px;font-weight:600;cursor:pointer;font-size:.9rem;">Save Changes</button>
+        <button onclick="closeProfileModal()" style="flex:1;background:#fff;color:#2D5016;border:1.5px solid #2D5016;border-radius:10px;padding:12px;font-weight:600;cursor:pointer;font-size:.9rem;">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/brand.js"></script>
+<script src="js/i18n-dict.js?v=1"></script>
+<script src="js/i18n.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Expenses — KhetBook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <link rel="stylesheet" href="css/app.css?v=13"/>
+</head>
+<body>
+
+<div class="app active expenses-v2" id="app">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="sidebar-logo">🌾</div>
+      <span class="sidebar-name display">KhetBook</span>
+    </div>
+    <div class="sidebar-user" data-open-profile>
+      <strong id="sb-user-name">—</strong>
+      <span id="sb-user-state">Loading…</span>
+    </div>
+        <nav class="sidebar-nav">
+      <div class="nav-section">Overview</div>
+      <a class="nav-item" href="dashboard.html">
+        <span class="nav-item-icon"><i class="fa-solid fa-chart-simple"></i></span> Dashboard
+      </a>
+      <div class="nav-section">Farm</div>
+      <a class="nav-item" href="farm-details.html">
+        <span class="nav-item-icon"><i class="fa-solid fa-house-chimney"></i></span> Farm Details
+      </a>
+      <a class="nav-item" href="crops.html">
+        <span class="nav-item-icon"><i class="fa-solid fa-wheat-awn"></i></span> Crops
+      </a>
+      <a class="nav-item" href="harvest.html">
+        <span class="nav-item-icon"><i class="fa-solid fa-tractor"></i></span> Harvest
+      </a>
+      <a class="nav-item" href="inventory.html">
+        <span class="nav-item-icon"><i class="fa-solid fa-boxes-stacked"></i></span> Inventory
+      </a>
+      <a class="nav-item" href="labour.html">
+        <span class="nav-item-icon"><i class="fa-solid fa-people-group"></i></span> Labour
+      </a>
+      <div class="nav-section">Finance</div>
+      <a class="nav-item active" href="expenses.html">
+        <span class="nav-item-icon"><i class="fa-solid fa-receipt"></i></span> Expenses
+      </a>
+      <a class="nav-item" href="income.html">
+        <span class="nav-item-icon"><i class="fa-solid fa-sack-dollar"></i></span> Income
+      </a>
+      <a class="nav-item" href="profit-loss.html">
+        <span class="nav-item-icon"><i class="fa-solid fa-scale-balanced"></i></span> Profit &amp; Loss
+      </a>
+      <div class="nav-section">Market</div>
+      <a class="nav-item" href="market.html">
+        <span class="nav-item-icon"><i class="fa-solid fa-basket-shopping"></i></span> Market Prices
+      </a>      <div class="nav-section">Reports</div>
+      <a class="nav-item" href="reports.html">
+        <span class="nav-item-icon"><i class="fa-solid fa-file-lines"></i></span> Reports
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="#" onclick="handleLogout(event)" class="btn btn-outline sidebar-footer-btn" style="color:rgba(255,255,255,.7);border-color:rgba(255,255,255,.3);width:100%;justify-content:center;text-decoration:none">
+        ← Log Out
+      </a>
+    </div>
+  </aside>
+
+  <!-- MAIN AREA -->
+  <main class="main-area">
+    <div class="topbar">
+      <div class="topbar-title display" id="topbar-title">Expenses</div>
+      <div class="topbar-right">
+        <div class="farm-switcher">
+          <label for="active-farm">Farm</label>
+          <select id="active-farm"><option>Loading…</option></select>
+        </div>
+        <div class="topbar-avatar" data-open-profile>👤</div>
+      </div>
+    </div>
+
+    <div class="content">
+      <!-- ── EXPENSES SECTION ── -->
+      <div class="page-section active" id="section-expenses">
+
+        <!-- PAGE HEADER BANNER -->
+        <div class="expense-hero">
+          <div class="expense-hero-left">
+            <div class="expense-hero-icon"><i class="fa-solid fa-receipt"></i></div>
+            <div>
+              <div class="expense-hero-title display">Expense Management</div>
+              <div class="expense-hero-sub">Track every rupee spent on seed, fertilizer, labor and more — organized by crop and category.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STAT CARDS -->
+        <div class="stat-grid" id="expense-stats">
+          <div class="stat-card"><div class="stat-icon"><i class="fa-solid fa-receipt"></i></div><div class="stat-label">Total Records</div><div class="stat-value display">—</div></div>
+          <div class="stat-card"><div class="stat-icon"><i class="fa-solid fa-arrow-trend-down"></i></div><div class="stat-label">Total Spent</div><div class="stat-value display">—</div></div>
+          <div class="stat-card"><div class="stat-icon"><i class="fa-solid fa-calendar-days"></i></div><div class="stat-label">This Month</div><div class="stat-value display">—</div></div>
+          <div class="stat-card"><div class="stat-icon"><i class="fa-solid fa-tags"></i></div><div class="stat-label">Top Category</div><div class="stat-value display">—</div></div>
+        </div>
+
+        <!-- SEARCH + FILTER TOOLBAR -->
+        <div class="expense-toolbar">
+          <div class="expense-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="expense-search-input" placeholder="Search by description or crop…"/>
+          </div>
+          <div class="expense-filter">
+            <select id="expense-category-filter">
+              <option value="">All Categories</option>
+              <option>Seed</option><option>Fertilizer</option><option>Pesticide</option>
+              <option>Labor</option><option>Irrigation</option><option>Transport</option>
+              <option>Equipment</option><option>Other</option>
+            </select>
+          </div>
+          <button class="btn btn-sm btn-primary" onclick="toggleForm('add-expense-form', true)"><i class="fa-solid fa-plus"></i> Add Expense</button>
+        </div>
+
+        <div class="card expense-table-card" style="margin-bottom:24px">
+          <div class="card-header">
+            <span class="card-title"><i class="fa-solid fa-table-list" style="color:var(--gold-dk);margin-right:6px"></i>Expense Records</span>
+          </div>
+          <div class="card-body" style="padding:0">
+            <div class="table-responsive"><table class="data-table">
+              <thead><tr><th>Date</th><th>Farm</th><th>Category</th><th>Description</th><th>Crop</th><th>Amount</th><th>Actions</th></tr></thead>
+              <tbody id="expenses-table-body">
+                <tr><td colspan="7" style="color:var(--muted)">Loading…</td></tr>
+              </tbody>
+            </table></div>
+          </div>
+        </div>
+
+        <div class="form-card expense-form-card" id="add-expense-form" style="display:none">
+          <div class="card-header"><span class="card-title"><i class="fa-solid fa-receipt"></i> Record New Expense</span></div>
+          <div class="card-body">
+            <div class="cat-chip-row" id="expense-cat-chips">
+              <span class="cat-chip" data-cat="Seed"><i class="fa-solid fa-seedling"></i> Seed</span>
+              <span class="cat-chip" data-cat="Fertilizer"><i class="fa-solid fa-flask"></i> Fertilizer</span>
+              <span class="cat-chip" data-cat="Pesticide"><i class="fa-solid fa-spray-can"></i> Pesticide</span>
+              <span class="cat-chip" data-cat="Labor"><i class="fa-solid fa-people-carrying-box"></i> Labor</span>
+              <span class="cat-chip" data-cat="Irrigation"><i class="fa-solid fa-droplet"></i> Irrigation</span>
+              <span class="cat-chip" data-cat="Transport"><i class="fa-solid fa-truck"></i> Transport</span>
+              <span class="cat-chip" data-cat="Equipment"><i class="fa-solid fa-tractor"></i> Equipment</span>
+              <span class="cat-chip" data-cat="Other"><i class="fa-solid fa-ellipsis"></i> Other</span>
+            </div>
+            <div class="form-grid-3">
+              <div class="form-group"><label class="form-label">Date</label><input class="form-input" id="expense-date" type="date"/></div>
+              <div class="form-group"><label class="form-label">Category</label>
+                <select class="form-input" id="expense-category"><option>Seed</option><option>Fertilizer</option><option>Pesticide</option><option>Labor</option><option>Irrigation</option><option>Transport</option><option>Equipment</option><option>Other</option></select>
+              </div>
+              <div class="form-group"><label class="form-label">Related Crop</label>
+                <select class="form-input" id="expense-crop"><option>All Crops</option><option>Cotton</option><option>Groundnut</option><option>Sesame</option><option>Castor</option></select>
+              </div>
+              <div class="form-group" style="grid-column:1/-1"><label class="form-label">Description</label><input class="form-input" id="expense-description" placeholder="e.g. Urea fertilizer – 2 bags"/></div>
+              <div class="form-group"><label class="form-label">Amount (₹)</label><input class="form-input" id="expense-amount" type="number" placeholder="4200"/></div>
+              <div class="form-group"><label class="form-label">Inventory Item Used <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+                <select class="form-input" id="expense-inv-item"><option value="">— Not from stock —</option></select></div>
+              <div class="form-group"><label class="form-label">Quantity Used <span id="expense-inv-unit" style="font-weight:400;color:var(--muted)"></span></label>
+                <input class="form-input" id="expense-inv-qty" type="number" step="0.01" placeholder="2"/>
+                <div style="font-size:.78rem;color:var(--muted);margin-top:5px">Only if you picked an item — this much is deducted from Inventory.</div></div>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" onclick="saveExpense()"><i class="fa-solid fa-check"></i> Save Expense</button>
+              <button class="btn btn-outline" onclick="toggleForm('add-expense-form', false)">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div><!-- /expenses -->
+
+    </div>
+  </main>
+</div><!-- /app -->
+
+<script src="js/app.js?v=23"></script>
+<script>
+function renderExpenseRows(expenses) {
+  const tb = document.getElementById('expenses-table-body');
+  if (!expenses.length) {
+    tb.innerHTML = `<tr><td colspan="7" style="padding:0">
+      <div class="expense-empty">
+        ${window.__expenseEmptySVG || ''}
+        <div class="expense-empty-title">No expenses found</div>
+        <div class="expense-empty-sub">Try a different search or filter, or log your first expense to start tracking farm costs.</div>
+        <button class="btn btn-sm btn-primary" onclick="toggleForm('add-expense-form', true)"><i class="fa-solid fa-plus"></i> Add Expense</button>
+      </div>
+    </td></tr>`;
+    return;
+  }
+  tb.innerHTML = expenses.map((e, i) => `
+    <tr style="animation-delay:${Math.min(i, 12) * 40}ms">
+      <td>${formatShortDate(e.spent_on)}</td>
+      <td><span class="tag tag-green"><i class="fa-solid fa-tractor"></i> ${escapeHtml(e.farm_name || '—')}</span></td>
+      <td><div class="expense-cat-cell"><span class="expense-cat-icon"><i class="fa-solid ${__expenseCatIcon(e.category)}"></i></span><span class="tag ${__expenseCatTag(e.category)}">${escapeHtml(e.category || 'Other')}</span></div></td>
+      <td>${escapeHtml(e.description || '—')}</td>
+      <td>${escapeHtml(e.crop || 'All')}</td>
+      <td class="expense-amount">₹${(+e.amount || 0).toLocaleString('en-IN')}</td>
+      <td><div class="td-action"><button class="btn btn-sm btn-outline" title="Edit" onclick="editExpense(${e.id})"><i class="fa-solid fa-pen"></i></button> <button class="btn btn-sm btn-danger" data-id="${e.id}" onclick="delExpense(${e.id})"><i class="fa-solid fa-trash"></i></button></div></td>
+    </tr>`).join('');
+}
+window.renderExpenseRows = renderExpenseRows;
+
+async function loadExpenses() {
+  const farmId = Number(document.getElementById('active-farm').value) || 0;
+  try {
+    const { expenses } = await API.expenses(farmId);
+    window.__expensesCache = expenses;
+    if (window.__expensesRenderStats) window.__expensesRenderStats(expenses);
+    if (window.applyExpenseFilters) window.applyExpenseFilters(); else renderExpenseRows(expenses);
+  } catch (e) { toast(e.message, 'err'); }
+}
+window.loadExpenses = loadExpenses;
+
+async function delExpense(id) {
+  if (!confirm('Delete this expense record?')) return;
+  try { await API.deleteExpense(id); toast('Expense deleted'); loadExpenses(); }
+  catch (e) { toast(e.message, 'err'); }
+}
+window.delExpense = delExpense;
+
+function editExpense(id) {
+  const x = (window.__expensesCache || []).find(r => r.id == id); if (!x) return;
+  kbEdit({
+    title: 'Edit Expense', values: x,
+    fields: [
+      { k: 'spent_on', l: 'Date', t: 'date' },
+      { k: 'amount', l: 'Amount (₹)', t: 'number' },
+      { k: 'category', l: 'Category' },
+      { k: 'crop', l: 'Crop' },
+      { k: 'description', l: 'Description', w: 'full' },
+    ],
+    onSave: async (b) => {
+      if (!b.spent_on || !(+b.amount > 0)) throw new Error('Amount & date required');
+      await API.updateExpense({ id, ...b }); toast('Expense updated'); loadExpenses();
+    },
+  });
+}
+window.editExpense = editExpense;
+
+(async function () {
+  try {
+    const { user } = await API.me();
+    document.getElementById('sb-user-name').textContent = `${user.first_name} ${user.last_name}`;
+    document.getElementById('sb-user-state').textContent = user.state || 'Farmer';
+  } catch { location.href = 'index.html'; return; }
+  await mountFarmSwitcher();
+  if (window.mountExpenseInventorySelect) window.mountExpenseInventorySelect();
+  loadExpenses();
+})();
+</script>
+<!-- Profile modal — fully self-contained with inline styles, no dependency
+     on any other CSS in the app, so it can never be hidden/broken by a
+     class-name clash. Just toggled via JS (openProfileModal/closeProfileModal). -->
+<div id="profile-modal" style="display:none;position:fixed !important;top:0 !important;left:0 !important;right:0 !important;bottom:0 !important;width:100vw;height:100vh;background:rgba(20,30,20,.55);z-index:2147483647;align-items:center;justify-content:center;padding:20px;overflow-y:auto;">
+  <div style="background:#fff;border-radius:16px;width:100%;max-width:440px;box-shadow:0 30px 80px -20px rgba(0,0,0,.4);overflow:hidden;font-family:inherit;">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 22px;background:linear-gradient(135deg,#2d5a2d,#5A8A3C);color:#fff;">
+      <div style="font-size:1.15rem;font-weight:700;">Your Profile</div>
+      <button onclick="closeProfileModal()" style="background:transparent;border:0;color:#fff;font-size:1.7rem;line-height:1;cursor:pointer;padding:0 4px;">&times;</button>
+    </div>
+    <div style="padding:24px;">
+      <div style="display:flex;gap:14px;align-items:center;margin-bottom:20px;padding:14px;background:#f6f2e6;border-radius:12px;">
+        <div id="pm-avatar" style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#5A8A3C,#2d5a2d);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.3rem;flex-shrink:0;">—</div>
+        <div>
+          <div id="pm-name" style="font-size:1.05rem;font-weight:700;color:#222;">Loading…</div>
+          <div id="pm-sub" style="color:#7a7565;font-size:.85rem;">—</div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;">
+        <div>
+          <label style="display:block;font-size:.78rem;font-weight:600;color:#2D5016;margin-bottom:5px;">First Name</label>
+          <input id="pm-first" style="width:100%;box-sizing:border-box;border-radius:10px;border:1.5px solid #e2ddc9;background:#f6f1e4;padding:10px 12px;font-family:inherit;font-size:.9rem;"/>
+        </div>
+        <div>
+          <label style="display:block;font-size:.78rem;font-weight:600;color:#2D5016;margin-bottom:5px;">Last Name</label>
+          <input id="pm-last" style="width:100%;box-sizing:border-box;border-radius:10px;border:1.5px solid #e2ddc9;background:#f6f1e4;padding:10px 12px;font-family:inherit;font-size:.9rem;"/>
+        </div>
+      </div>
+      <div style="margin-bottom:14px;">
+        <label style="display:block;font-size:.78rem;font-weight:600;color:#2D5016;margin-bottom:5px;">Email</label>
+        <input id="pm-email" type="email" disabled style="width:100%;box-sizing:border-box;border-radius:10px;border:1.5px solid #e2ddc9;background:#eee;color:#888;padding:10px 12px;font-family:inherit;font-size:.9rem;"/>
+      </div>
+      <div style="margin-bottom:18px;">
+        <label style="display:block;font-size:.78rem;font-weight:600;color:#2D5016;margin-bottom:5px;">State / District</label>
+        <input id="pm-state" style="width:100%;box-sizing:border-box;border-radius:10px;border:1.5px solid #e2ddc9;background:#f6f1e4;padding:10px 12px;font-family:inherit;font-size:.9rem;"/>
+      </div>
+      <div style="display:flex;gap:10px;">
+        <button onclick="saveProfile()" style="flex:1;background:#2D5016;color:#fff;border:0;border-radius:10px;padding:12px;font-weight:600;cursor:pointer;font-size:.9rem;">Save Changes</button>
+        <button onclick="closeProfileModal()" style="flex:1;background:#fff;color:#2D5016;border:1.5px solid #2D5016;border-radius:10px;padding:12px;font-weight:600;cursor:pointer;font-size:.9rem;">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/brand.js"></script>
+<script src="js/i18n-dict.js?v=1"></script>
+<script src="js/i18n.js?v=1"></script>
+</body>
+</html>

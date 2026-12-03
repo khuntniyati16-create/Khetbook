@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact — KhetBook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <link rel="stylesheet" href="css/app.css"/>
+</head>
+<body>
+
+<div class="landing" id="landing-page" style="display:flex;flex-direction:column">
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <div class="navbar-logo">🌾</div>
+      <span class="navbar-name display">KhetBook</span>
+    </div>
+    <ul class="navbar-links">
+      <li><a href="index.html#features">Features</a></li>
+      <li><a href="index.html#how">How It Works</a></li>
+      <li><a href="index.html#testimonials">Testimonials</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="navbar-cta">
+      <a class="btn btn-outline" href="index.html" style="color:rgba(255,255,255,.8);border-color:rgba(255,255,255,.4);text-decoration:none">Log In</a>
+      <a class="btn btn-gold" href="index.html" style="text-decoration:none">Register Free</a>
+    </div>
+  </nav>
+
+  <!-- CONTACT SECTION -->
+  <section class="features-strip" style="flex:1">
+    <div class="features-inner" style="max-width:640px">
+      <div class="section-eyebrow">Get In Touch</div>
+      <h2 class="section-title display">We'd love to hear from you</h2>
+      <div class="form-card">
+        <div class="card-body">
+          <form id="contact-form">
+            <div class="form-group">
+              <label class="form-label">Your Name</label>
+              <input class="form-input" id="ct-name" type="text" placeholder="Ramesh Patel" required/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Mobile Number</label>
+              <input class="form-input" id="ct-mobile" type="tel" placeholder="9876543210" required/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Message</label>
+              <textarea class="form-input" id="ct-message" placeholder="How can we help you?" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary auth-submit">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    © 2025 <strong>KhetBook</strong> — Farmer Farm Record Management System. Built for Indian farmers.
+  </footer>
+</div>
+
+<script src="js/app.js?v=9"></script>
+<script>
+document.getElementById('contact-form').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const btn = ev.target.querySelector('button[type="submit"]');
+  const original = btn.textContent;
+  btn.disabled = true; btn.textContent = 'Sending…';
+  try {
+    const res = await fetch('api/contact.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name:    document.getElementById('ct-name').value.trim(),
+        mobile:  document.getElementById('ct-mobile').value.trim(),
+        message: document.getElementById('ct-message').value.trim(),
+      }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Could not send message');
+    toast('Message sent! We\'ll get back to you soon.');
+    ev.target.reset();
+  } catch (e) {
+    toast(e.message, 'err');
+  } finally {
+    btn.disabled = false; btn.textContent = original;
+  }
+});
+</script>
+<script src="js/i18n-dict.js?v=1"></script>
+<script src="js/i18n.js?v=1"></script>
+</body>
+</html>
